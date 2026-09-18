@@ -33,8 +33,15 @@
   --accent-4: #A855F7;
   --accent-soft: #FFE6DC;
 
-  --serif: 'Newsreader', 'Source Serif Pro', 'Songti SC', Georgia, serif;
-  --sans: 'Inter', -apple-system, system-ui, 'PingFang SC', sans-serif;
+  /* 字体堆栈：西文优先 Inter / Newsreader，落到中文字符时按 macOS → Windows
+     → 通用思源系列依次回退，避免 Win/Linux 用户掉到默认宋体或方块。 */
+  --serif: 'Newsreader', 'Source Serif Pro',
+           'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', STSong,
+           Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui,
+          'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+          'Noto Sans CJK SC', 'Source Han Sans SC',
+          sans-serif;
   --mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
 }
 
@@ -619,10 +626,24 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .prose {
   font-family: var(--sans);
   font-size: 1rem;
-  line-height: 1.72;
+  line-height: 1.78;
   color: var(--ink-2);
+  /* heti / 中文文案排版指南：palt 让中文标点不占满全角宽，
+     hanging-punctuation 把行末标点悬挂到行宽外，
+     text-spacing-trim 行首标点去掉前导空。 */
+  font-feature-settings: 'palt' on, 'kern' on, 'ss01' on;
+  text-spacing-trim: trim-start;
+  hanging-punctuation: allow-end last;
 }
-.prose p { margin: 0 0 1em; text-wrap: pretty; }
+.prose p {
+  margin: 0 0 1.05em;
+  text-wrap: pretty;
+  text-align: justify;
+  word-break: normal;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
 .prose strong { color: var(--ink); font-weight: 600; }
 .prose em { font-style: italic; }
 
@@ -804,11 +825,21 @@ figure[data-rehype-pretty-code-figure] pre { margin: 0; }
   padding: 0 0 0 16px;
   color: var(--ink-3);
 }
-.prose blockquote p { margin: 0 0 0.6em; }
+.prose blockquote p {
+  margin: 0 0 0.6em;
+  text-align: justify;
+  line-break: strict;
+}
 .prose blockquote p:last-child { margin-bottom: 0; }
 
 .prose ul, .prose ol { margin: 1em 0; padding-left: 1.4em; }
-.prose li { margin-bottom: 0.35em; }
+.prose li {
+  margin-bottom: 0.35em;
+  text-align: justify;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
 .prose li > ul, .prose li > ol { margin: 0.4em 0; }
 
 .prose .task-list-item { list-style: none; margin-left: -1.4em; }
@@ -2010,16 +2041,22 @@ a.home-feature-card:hover {
   color: var(--ink);
   margin-bottom: 18px;
   text-wrap: pretty;
+  font-feature-settings: 'palt' on, 'kern' on, 'ss01' on;
+  hanging-punctuation: allow-end last;
 }
 .article-excerpt {
   font-family: var(--serif);
   font-size: 1.0625rem;
   font-style: italic;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--ink-3);
   margin-bottom: 28px;
   padding-left: 14px;
   border-left: 2px solid var(--rule);
+  font-feature-settings: 'palt' on, 'kern' on;
+  text-align: justify;
+  line-break: strict;
+  hanging-punctuation: allow-end last;
 }
 .article-meta {
   display: flex;

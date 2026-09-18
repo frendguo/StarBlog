@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllPosts, getAllTags } from "@/lib/posts";
 import { fmtMonthDay } from "@/lib/format";
 import { WritingFilter } from "./_components/WritingFilter";
+import { WritingSearch } from "./_components/WritingSearch";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -52,8 +53,36 @@ export default async function WritingIndex({ searchParams }: SearchParams) {
         totalCount={allPosts.length}
       />
 
+      <WritingSearch totalCount={filtered.length} />
+
+      <div
+        style={{
+          margin: "-16px 0 24px",
+          fontFamily: "var(--mono)",
+          fontSize: "0.75rem",
+          color: "var(--ink-4)",
+        }}
+      >
+        想换个角度？
+        <a
+          href="/tags"
+          style={{
+            marginLeft: 6,
+            color: "var(--ink-3)",
+            textDecoration: "none",
+            borderBottom: "1px dashed var(--rule)",
+          }}
+        >
+          按标签发现 →
+        </a>
+      </div>
+
       {years.map((year, yIdx) => (
-        <div key={year} className="writing-year">
+        <div
+          key={year}
+          className="writing-year"
+          data-writing-year={String(year)}
+        >
           <div className="writing-year-head">
             <h3
               style={{
@@ -81,11 +110,16 @@ export default async function WritingIndex({ searchParams }: SearchParams) {
           <div className="writing-list">
             {byYear[year].map((p, pIdx) => {
               const isHero = yIdx === 0 && pIdx === 0;
+              const haystack = `${p.title} ${p.slug} ${p.tagId} ${p.tagLabel}`
+                .toLowerCase();
               return (
                 <a
                   key={p.slug}
                   href={`/writing/${p.slug}`}
                   className={`writing-row${isHero ? " writing-row-hero" : ""}`}
+                  data-writing-row=""
+                  data-year={String(year)}
+                  data-search={haystack}
                 >
                   <div className="writing-row-date">
                     {p.publishedAt ? fmtMonthDay(p.publishedAt) : ""}
@@ -126,6 +160,7 @@ export default async function WritingIndex({ searchParams }: SearchParams) {
 
       {filtered.length === 0 && (
         <div
+          data-writing-empty=""
           style={{
             padding: "40px 0",
             fontFamily: "var(--serif)",
@@ -137,6 +172,19 @@ export default async function WritingIndex({ searchParams }: SearchParams) {
           这个分类下还没有文章。
         </div>
       )}
+      <div
+        data-writing-nomatch=""
+        style={{
+          display: "none",
+          padding: "40px 0",
+          fontFamily: "var(--serif)",
+          color: "var(--ink-4)",
+          textAlign: "center",
+          fontSize: "1rem",
+        }}
+      >
+        没有命中关键字。试试用更短的词、或换个标签。
+      </div>
     </div>
   );
 }
