@@ -9,7 +9,6 @@ const G_MAP: Record<string, string> = {
   w: "/writing",
   p: "/projects",
   n: "/now",
-  a: "/about",
 };
 
 export function Hotkeys() {

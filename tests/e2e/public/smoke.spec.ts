@@ -1,10 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-// Note: /now is intentionally omitted — it's data-driven (renders post slug='now')
-// and 404s when seed data lacks it. Treat /now as a content test, not a route smoke.
+// /now always renders; the markdown body (post slug='now') is optional.
 const PUBLIC_ROUTES: Array<{ path: string; mustContain: RegExp | string }> = [
   { path: "/", mustContain: /写代码|读源码/ },
-  { path: "/about", mustContain: /About|关于/i },
+  { path: "/now", mustContain: /最近在做/ },
   { path: "/projects", mustContain: /Projects|项目/i },
   { path: "/writing", mustContain: "Writing" },
   { path: "/admin/login", mustContain: /登录|Admin Studio/ },
@@ -18,6 +17,12 @@ test.describe("public smoke @P0", () => {
       await expect(page.locator("body")).toContainText(mustContain);
     });
   }
+
+  test("GET /about permanently redirects to /now", async ({ request }) => {
+    const r = await request.get("/about", { maxRedirects: 0 });
+    expect(r.status()).toBe(308);
+    expect(r.headers()["location"]).toMatch(/\/now$/);
+  });
 
   test("GET /feed.xml returns 200 with xml content-type", async ({ request }) => {
     const r = await request.get("/feed.xml");

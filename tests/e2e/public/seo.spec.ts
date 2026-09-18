@@ -112,7 +112,7 @@ test.describe("public seo metadata @P1", () => {
     const publisher = website.publisher as Record<string, unknown>;
     expect(publisher["@type"]).toBe("Person");
     expect(publisher.name).toBe(siteConfig.author.realName);
-    expect(publisher.url).toBe(`${SITE_ORIGIN}/about`);
+    expect(publisher.url).toBe(`${SITE_ORIGIN}/now`);
   });
 
   test("article page emits canonical, og/twitter image, and BlogPosting JSON-LD", async ({

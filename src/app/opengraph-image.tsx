@@ -79,7 +79,7 @@ export default async function OpenGraphImage() {
             fontFamily: "JetBrains Mono, ui-monospace, monospace",
           }}
         >
-          <span>writing · projects · now · about</span>
+          <span>writing · projects · now</span>
           <span style={{ color: "#A855F7" }}>shipping</span>
         </div>
       </div>

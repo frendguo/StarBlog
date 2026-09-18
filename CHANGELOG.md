@@ -15,7 +15,7 @@
 - 写作详情页 metadata 补充 canonical、OG `url`、`tags` 与 `twitter` summary_large_image card。
 
 ### Changed
-- _(留空)_
+- 移除 `/about` 页面，`/now` 作为个人信息页（`now` 文章缺失时不再 404）；`/about` 308 永久重定向到 `/now`，导航、`g a` 快捷键、命令面板、sitemap 与 JSON-LD 作者 URL 同步调整。
 
 ### Fixed
 - _(留空)_

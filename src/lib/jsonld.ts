@@ -20,7 +20,7 @@ export function websiteJsonLd() {
     publisher: {
       "@type": "Person",
       name: siteConfig.author.realName,
-      url: abs("/about"),
+      url: abs("/now"),
     },
   } as const;
 }
@@ -53,12 +53,12 @@ export function blogPostingJsonLd(post: BlogPostingInput) {
     author: {
       "@type": "Person",
       name: siteConfig.author.realName,
-      url: abs("/about"),
+      url: abs("/now"),
     },
     publisher: {
       "@type": "Person",
       name: siteConfig.author.realName,
-      url: abs("/about"),
+      url: abs("/now"),
     },
     ...(post.tagLabel ? { keywords: [post.tagLabel] } : {}),
     ...(post.words ? { wordCount: post.words } : {}),

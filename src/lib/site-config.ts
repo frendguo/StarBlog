@@ -22,7 +22,6 @@ export const siteConfig = {
     writing: "w",
     projects: "p",
     now: "n",
-    about: "a",
   },
 } as const;
 
@@ -31,7 +30,6 @@ export const NAV_ITEMS = [
   { id: "writing", label: "Writing", href: "/writing" },
   { id: "projects", label: "Projects", href: "/projects" },
   { id: "now", label: "Now", href: "/now" },
-  { id: "about", label: "About", href: "/about" },
 ] as const;
 
 export type NavId = (typeof NAV_ITEMS)[number]["id"];

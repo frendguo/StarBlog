@@ -10,7 +10,7 @@ test.describe("home page @P1", () => {
     );
     await expect(page.getByRole("link", { name: /关于我/ })).toHaveAttribute(
       "href",
-      "/about"
+      "/now"
     );
     await expect(page.locator(".home-footer")).toContainText(
       String(new Date().getFullYear())

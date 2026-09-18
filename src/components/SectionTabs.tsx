@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const SECTION_ITEMS = [
-  { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/now", label: "Now" },
 ] as const;
@@ -13,7 +12,7 @@ export function SectionTabs() {
   const pathname = usePathname();
 
   return (
-    <nav className="section-tabs" aria-label="About sections">
+    <nav className="section-tabs" aria-label="Sections">
       {SECTION_ITEMS.map((item) => {
         const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (

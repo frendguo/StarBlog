@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { SectionTabs } from "@/components/SectionTabs";
 import { fmtDate } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
@@ -13,15 +12,16 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function NowPage() {
+  // The "now" post body is optional so the page never 404s.
   const post = await getPostBySlug("now");
-  if (!post || post.status !== "published") notFound();
-  const html = await renderMarkdown(post.body);
+  const published = post && post.status === "published" ? post : null;
+  const html = published ? await renderMarkdown(published.body) : null;
 
   return (
     <div className="page">
       <SectionTabs />
       <div className="page-eyebrow">
-        Updated {fmtDate(post.updatedAt)} · /now
+        {published ? `Updated ${fmtDate(published.updatedAt)} · /now` : "/now"}
       </div>
       <div className="now-summary-card">
         <div className="now-summary-dot" />
@@ -30,10 +30,12 @@ export default async function NowPage() {
           <p className="now-summary-copy">短日志优先，不堆时间线。把近期在写、在读、在构建的东西放在这里。</p>
         </div>
       </div>
-      <article
-        className="prose"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      {html && (
+        <article
+          className="prose"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      )}
     </div>
   );
 }

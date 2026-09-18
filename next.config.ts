@@ -36,7 +36,11 @@ const nextConfig: NextConfig = {
     reactCompiler: false,
   },
   async redirects() {
-    return wpRedirects;
+    return [
+      // /about 已并入 /now，保留旧链接与外部引用。
+      { source: "/about", destination: "/now", permanent: true },
+      ...wpRedirects,
+    ];
   },
 };
 

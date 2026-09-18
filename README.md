@@ -2,7 +2,7 @@
 
 一个面向开发者的个人博客 — 设计稿来自 Claude Design，部署运行在 Cloudflare Workers。
 
-- **公开站**：Home / Writing / 文章详情 / Projects / Now / About，亮暗双主题、`⌘K` 命令面板、键盘快捷键 `g h/w/p/n/a`、RSS、sitemap。
+- **公开站**：Home / Writing / 文章详情 / Projects / Now，亮暗双主题、`⌘K` 命令面板、键盘快捷键 `g h/w/p/n`、RSS、sitemap。
 - **后台管理 (`/admin`)**：Dashboard、文章 CRUD + Markdown 编辑器、标签管理、评论审核、订阅者导出、站点配置。
 
 ## 问题反馈 / Feedback
@@ -80,7 +80,7 @@ src/
 │  ├─ layout.tsx              # 根布局（注入 TopNav / SearchPalette / Hotkeys）
 │  ├─ page.tsx                # 首页（hero + 计数器 + 终端 + featured + recent + topics + newsletter）
 │  ├─ writing/                # /writing 列表 + /writing/[slug] 详情（含 TOC + 阅读进度）
-│  ├─ projects/  now/  about/
+│  ├─ projects/  now/
 │  ├─ feed.xml/  sitemap.ts  robots.ts
 │  ├─ admin/                  # 后台 — 共享 AdminShell
 │  │  ├─ login/  posts/[id]  posts/new  tags/  comments/  subscribers/  settings/

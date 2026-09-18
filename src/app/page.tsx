@@ -70,7 +70,7 @@ export default async function HomePage() {
             <Link className="btn btn-primary" href="/writing">
               浏览所有文章 <span>→</span>
             </Link>
-            <Link className="btn" href="/about">
+            <Link className="btn" href="/now">
               关于我
             </Link>
             <Link className="btn btn-ghost" href="/feed.xml">
@@ -223,7 +223,7 @@ export default async function HomePage() {
           <p className="home-break-quote">
             &ldquo;离金属比较近的工作让你不得不诚实 — 内存就是内存，指令周期就是指令周期。&rdquo;
           </p>
-          <div className="home-break-cite">— 摘自 /about</div>
+          <div className="home-break-cite">— {siteConfig.author.name}</div>
         </div>
       </section>
 

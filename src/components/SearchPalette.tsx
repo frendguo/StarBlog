@@ -64,7 +64,6 @@ export function SearchPalette({ posts }: SearchPaletteProps) {
       { type: "cmd", label: "Go to Writing", action: () => router.push("/writing"), hint: "g w" },
       { type: "cmd", label: "Go to Projects", action: () => router.push("/projects"), hint: "g p" },
       { type: "cmd", label: "Go to Now", action: () => router.push("/now"), hint: "g n" },
-      { type: "cmd", label: "Go to About", action: () => router.push("/about"), hint: "g a" },
       {
         type: "cmd",
         label: "Toggle theme",
